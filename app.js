@@ -310,6 +310,15 @@ function addSibling(n) {
   render();
   startEdit(s.id, true);
 }
+function dupNode(n) {
+  if (!n) return;
+  endEdit();
+  const d = newNode(n.x + 24, n.y + hOf(n) + 24, n.c, n.text);
+  d.w = n.w;
+  freeSpot(d);
+  select('n', d.id);
+  render(); commit();
+}
 function delSel() {
   if (!sel) return;
   endEdit();
@@ -596,6 +605,7 @@ document.addEventListener('keydown', e => {
   if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && k === 'y') { e.preventDefault(); redo(); return; }
   if (mod && e.key === '0') { e.preventDefault(); fitView(); return; }
+  if (mod && k === 'd') { e.preventDefault(); if (sel && sel.t === 'n') dupNode(N(sel.id)); return; }
   if (mod) return;
   if (e.key === 'Tab') { e.preventDefault(); if (sel && sel.t === 'n') addChild(N(sel.id)); else addRoot(); }
   else if (e.key === 'Enter' && sel && sel.t === 'n') { e.preventDefault(); e.shiftKey ? addSibling(N(sel.id)) : startEdit(sel.id); }
@@ -618,6 +628,7 @@ document.addEventListener('click', e => {
     case 'add': addRoot(); break;
     case 'child': if (sel && sel.t === 'n') addChild(N(sel.id)); break;
     case 'sibling': if (sel && sel.t === 'n') addSibling(N(sel.id)); break;
+    case 'dup': if (sel && sel.t === 'n') dupNode(N(sel.id)); break;
     case 'edit': if (sel && sel.t === 'n') startEdit(sel.id); break;
     case 'color': setColor(+b.dataset.c); break;
     case 'flip': flipEdge(); break;
