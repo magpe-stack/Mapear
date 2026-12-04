@@ -628,6 +628,7 @@ document.addEventListener('click', e => {
     case 'zin': animate(); zoomAt(cx, cy, map.view.k * 1.25); break;
     case 'zout': animate(); zoomAt(cx, cy, map.view.k / 1.25); break;
     case 'menu': openPanel(); break;
+    case 'theme': toggleTheme(); break;
   }
 });
 
@@ -776,6 +777,16 @@ function toast(msg) {
   t.classList.add('show');
   clearTimeout(toastT);
   toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ============ Tema claro / escuro (claro por padrão) ============ */
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+  if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+  else document.documentElement.removeAttribute('data-theme');
+  const m = document.querySelector('meta[name=theme-color]');
+  if (m) m.setAttribute('content', dark ? '#1b1b1f' : '#f6f6f4');
+  try { localStorage.setItem('mapear.theme', dark ? 'dark' : 'light'); } catch (_) {}
 }
 
 /* ============ Início ============ */

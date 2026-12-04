@@ -3,12 +3,11 @@
   --line:#8a8a93;--node:#ffffff;--bd:#cfcfd4;--acc:#7c5cff;--hov:rgba(0,0,0,.07);
   --sh:0 1px 4px rgba(0,0,0,.18);--sh2:0 6px 24px rgba(0,0,0,.18);
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#1b1b1f;--dot:#34343b;--panel:#26262c;--ink:#ececf0;--mut:#9b9ba6;
-    --line:#8e8e9b;--node:#2b2b33;--bd:#4a4a55;--acc:#9a82ff;--hov:rgba(255,255,255,.09);
-    --sh:0 1px 4px rgba(0,0,0,.5);--sh2:0 6px 24px rgba(0,0,0,.55);
-  }
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1b1b1f;--dot:#34343b;--panel:#26262c;--ink:#ececf0;--mut:#9b9ba6;
+  --line:#8e8e9b;--node:#2b2b33;--bd:#4a4a55;--acc:#9a82ff;--hov:rgba(255,255,255,.09);
+  --sh:0 1px 4px rgba(0,0,0,.5);--sh2:0 6px 24px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -126,3 +125,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   background:#222;color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;
   transition:.2s;z-index:60;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
+
+/* Botão de tema (sol / lua) */
+#b-theme svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#b-theme .moon{display:none}
+:root[data-theme="dark"] #b-theme .sun{display:none}
+:root[data-theme="dark"] #b-theme .moon{display:block}

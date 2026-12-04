@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Mapear</title>
 <meta name="description" content="Mapear: mapas mentais visuais simples, rápidos e que funcionam offline.">
-<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1b1f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f4">
+<script>
+try{if(localStorage.getItem('mapear.theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name=theme-color]').setAttribute('content','#1b1b1f');}}catch(e){}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -36,6 +38,10 @@
 <header id="top">
   <button id="b-menu" data-act="menu" aria-label="Menu e mapas">☰</button>
   <input id="title" maxlength="80" spellcheck="false" aria-label="Nome do mapa" placeholder="Nome do mapa">
+  <button id="b-theme" data-act="theme" aria-label="Alternar tema claro/escuro">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+  </button>
   <div class="zoom">
     <button data-act="zout" aria-label="Diminuir zoom">−</button>
     <span id="zl">100%</span>
