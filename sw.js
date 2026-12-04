@@ -1,6 +1,6 @@
 /* Mapear - Service Worker (funciona offline)
    Ao alterar qualquer arquivo do app, aumente o número em CACHE (ex.: v2). */
-const CACHE = 'mapear-v3';
+const CACHE = 'mapear-v4';
 const ASSETS = [
   './',
   './index.html',

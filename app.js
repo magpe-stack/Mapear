@@ -18,7 +18,9 @@ const panel = $('#panel'), titleIn = $('#title'), fileIn = $('#file');
 /* ============ Estado ============ */
 let store;            // { cur, maps: [] }
 let map;              // mapa aberto
-let sel = null;       // { t: 'n' | 'e', id }
+let sel = null;       // { t: 'n' | 'e', id } ou { t: 'g' } (grupo de caixas)
+let grp = new Set();  // ids das caixas quando sel.t === 'g'
+let multiMode = false; // modo "selecionar várias" (botão da barra)
 let editing = null;   // { id, fresh }
 let hist = [], hi = 0;
 const els = new Map();
@@ -108,10 +110,25 @@ function commit() {
   hi = hist.length - 1;
   save(); updUI();
 }
+function selIds() {
+  if (!sel) return [];
+  if (sel.t === 'n') return [sel.id];
+  if (sel.t === 'g') return [...grp];
+  return [];
+}
+const isSel = id => !!sel && ((sel.t === 'n' && sel.id === id) || (sel.t === 'g' && grp.has(id)));
+function setSelIds(ids) {
+  ids = [...new Set(ids)].filter(id => N(id));
+  if (!ids.length) sel = null;
+  else if (ids.length === 1) sel = { t: 'n', id: ids[0] };
+  else { sel = { t: 'g' }; grp = new Set(ids); }
+  renderNodes(); renderEdges(); updUI();
+}
 function restore(i) {
   const o = JSON.parse(hist[i]);
   map.nodes = o.n; map.edges = o.e;
-  if (sel && !(sel.t === 'n' ? N(sel.id) : map.edges.some(e => e.id === sel.id))) sel = null;
+  if (sel && sel.t === 'e' && !map.edges.some(e => e.id === sel.id)) sel = null;
+  else if (sel && sel.t !== 'e') { const ids = selIds().filter(id => N(id)); if (!ids.length) sel = null; else if (ids.length === 1) sel = { t: 'n', id: ids[0] }; else grp = new Set(ids); }
   render(); save();
 }
 function undo() { endEdit(); if (hi > 0) { hi--; restore(hi); } }
@@ -146,7 +163,8 @@ function renderNodes() {
     el.dataset.c = n.c;
     const txt = el.firstChild;
     if (!(editing && editing.id === n.id) && txt.textContent !== n.text) txt.textContent = n.text;
-    el.classList.toggle('sel', !!(sel && sel.t === 'n' && sel.id === n.id));
+    el.classList.toggle('sel', isSel(n.id));
+    el.classList.toggle('grp', !!(sel && sel.t === 'g' && grp.has(n.id)));
   }
   for (const [id, el] of els) {
     if (!seen.has(id)) { ro.unobserve(el); el.remove(); els.delete(id); }
@@ -196,8 +214,16 @@ function updUI() {
   $$('[data-for="n"]').forEach(x => x.hidden = !hasN);
   $$('[data-for="e"]').forEach(x => x.hidden = !hasE);
   $$('[data-for="s"]').forEach(x => x.hidden = !sel);
-  const cur = hasN ? N(sel.id) : null;
-  $$('.sw').forEach(b => b.classList.toggle('on', !!cur && cur.c === +b.dataset.c));
+  const ids = selIds();
+  $$('[data-for="m"]').forEach(x => x.hidden = !ids.length);
+  const cs = new Set(ids.map(i => N(i)).filter(Boolean).map(n => n.c));
+  const curC = cs.size === 1 ? [...cs][0] : -1;
+  $$('.sw').forEach(b => b.classList.toggle('on', curC === +b.dataset.c));
+  const bm = $('#b-multi');
+  bm.classList.toggle('on', multiMode);
+  bm.setAttribute('aria-pressed', multiMode ? 'true' : 'false');
+  $('#ml').textContent = ids.length > 1 ? ids.length + ' caixas' : 'Vários';
+  vp.classList.toggle('multi', multiMode);
   $('#b-undo').disabled = hi <= 0;
   $('#b-redo').disabled = hi >= hist.length - 1;
   $('#empty').hidden = map.nodes.length > 0;
@@ -205,7 +231,7 @@ function updUI() {
 }
 
 function render() { renderNodes(); renderEdges(); updUI(); applyView(); }
-function select(t, id) { sel = t ? { t, id } : null; renderNodes(); renderEdges(); updUI(); }
+function select(t, id) { sel = t ? { t, id } : null; if (!t || t !== 'g') grp = new Set(); renderNodes(); renderEdges(); updUI(); }
 
 /* ============ Câmera (pan / zoom) ============ */
 function applyView() {
@@ -319,25 +345,51 @@ function dupNode(n) {
   select('n', d.id);
   render(); commit();
 }
+function dupSel() {
+  const ids = selIds();
+  if (!ids.length) return;
+  if (ids.length === 1) return dupNode(N(ids[0]));
+  endEdit();
+  const src = ids.map(N).filter(Boolean);
+  let y1 = Infinity, y2 = -Infinity;
+  src.forEach(n => { y1 = Math.min(y1, n.y); y2 = Math.max(y2, n.y + hOf(n)); });
+  let dy = Math.round(y2 - y1 + 40);
+  const hits = () => src.some(n => map.nodes.some(o => !ids.includes(o.id) &&
+    n.x < o.x + o.w + 16 && n.x + n.w + 16 > o.x &&
+    n.y + dy < o.y + hOf(o) + 16 && n.y + dy + hOf(n) + 16 > o.y));
+  let g = 0;
+  while (g++ < 200 && hits()) dy += 70;
+  const idMap = new Map();
+  src.forEach(n => {
+    const c = newNode(n.x, n.y + dy, n.c, n.text);
+    c.w = n.w;
+    idMap.set(n.id, c.id);
+  });
+  map.edges.slice().forEach(e => {
+    if (idMap.has(e.from) && idMap.has(e.to)) addEdge(idMap.get(e.from), idMap.get(e.to));
+  });
+  setSelIds([...idMap.values()]);
+  render(); commit();
+}
 function delSel() {
   if (!sel) return;
   endEdit();
-  if (sel.t === 'n') {
-    const id = sel.id;
-    map.nodes = map.nodes.filter(n => n.id !== id);
-    map.edges = map.edges.filter(e => e.from !== id && e.to !== id);
-  } else {
+  if (sel.t === 'e') {
     const id = sel.id;
     map.edges = map.edges.filter(e => e.id !== id);
+  } else {
+    const ids = new Set(selIds());
+    map.nodes = map.nodes.filter(n => !ids.has(n.id));
+    map.edges = map.edges.filter(e => !ids.has(e.from) && !ids.has(e.to));
   }
-  sel = null;
+  sel = null; grp = new Set();
   render(); commit();
 }
 function setColor(c) {
-  if (!sel || sel.t !== 'n') return;
-  const n = N(sel.id);
-  if (!n || n.c === c) return;
-  n.c = c; render(); commit();
+  const ns = selIds().map(N).filter(n => n && n.c !== c);
+  if (!ns.length) return;
+  ns.forEach(n => { n.c = c; });
+  render(); commit();
 }
 function flipEdge() {
   if (!sel || sel.t !== 'e') return;
@@ -437,19 +489,30 @@ vp.addEventListener('pointerdown', e => {
   if (nodeEl) {
     const id = nodeEl.dataset.id, n = N(id);
     if (!n) return;
-    select('n', id);
     if (t.classList.contains('ln')) {
+      select('n', id);
       mode = { m: 'link', id, moved: false, sx: e.clientX, sy: e.clientY };
       vp.classList.add('linking');
     } else if (t.classList.contains('rs')) {
+      select('n', id);
       mode = { m: 'rs', id, sx: e.clientX, w0: n.w, moved: false };
     } else {
-      mode = { m: 'node', id, sx: e.clientX, sy: e.clientY, ox: n.x, oy: n.y, moved: false };
+      const toggle = multiMode || e.shiftKey || e.ctrlKey || e.metaKey;
+      const wasSel = isSel(id);
+      let ids = selIds();
+      if (toggle) { if (!wasSel) { ids = ids.concat(id); setSelIds(ids); } }
+      else if (!wasSel) { select('n', id); ids = [id]; }
+      mode = { m: 'node', id, ids, toggle, wasSel, sx: e.clientX, sy: e.clientY, moved: false,
+        orig: Object.fromEntries(ids.map(i => [i, { x: N(i).x, y: N(i).y }])) };
     }
     return;
   }
   const g = t.closest ? t.closest('.edge') : null;
   if (g) { select('e', g.dataset.id); mode = { m: 'tap' }; return; }
+  if (multiMode || e.shiftKey) {
+    mode = { m: 'box', sx: e.clientX, sy: e.clientY, base: selIds(), moved: false };
+    return;
+  }
   select(null);
   mode = { m: 'pan', sx: e.clientX, sy: e.clientY, vx: map.view.x, vy: map.view.y, moved: false };
 });
@@ -467,13 +530,34 @@ vp.addEventListener('pointermove', e => {
   } else if (mode.m === 'node') {
     const dx = e.clientX - mode.sx, dy = e.clientY - mode.sy;
     if (!mode.moved && Math.hypot(dx, dy) < 4) return;
-    const n = N(mode.id), el = els.get(mode.id);
-    if (!n || !el) return;
-    if (!mode.moved) { mode.moved = true; el.classList.add('drag'); }
-    n.x = Math.round(mode.ox + dx / v.k);
-    n.y = Math.round(mode.oy + dy / v.k);
-    el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+    if (!mode.moved) {
+      mode.moved = true;
+      mode.ids.forEach(i => { const el = els.get(i); if (el) el.classList.add('drag'); });
+    }
+    mode.ids.forEach(i => {
+      const n = N(i), el = els.get(i), o = mode.orig[i];
+      if (!n || !el || !o) return;
+      n.x = Math.round(o.x + dx / v.k);
+      n.y = Math.round(o.y + dy / v.k);
+      el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+    });
     renderEdges();
+  } else if (mode.m === 'box') {
+    if (!mode.moved && Math.hypot(e.clientX - mode.sx, e.clientY - mode.sy) < 5) return;
+    mode.moved = true;
+    const r = vp.getBoundingClientRect();
+    const x1 = Math.min(mode.sx, e.clientX), x2 = Math.max(mode.sx, e.clientX);
+    const y1 = Math.min(mode.sy, e.clientY), y2 = Math.max(mode.sy, e.clientY);
+    const bx = $('#box');
+    bx.hidden = false;
+    bx.style.left = (x1 - r.left) + 'px'; bx.style.top = (y1 - r.top) + 'px';
+    bx.style.width = (x2 - x1) + 'px'; bx.style.height = (y2 - y1) + 'px';
+    const a = toWorld(x1, y1), b = toWorld(x2, y2);
+    const hit = map.nodes.filter(n => {
+      const q = rectOf(n);
+      return q.x < b.x && q.x + q.w > a.x && q.y < b.y && q.y + q.h > a.y;
+    }).map(n => n.id);
+    setSelIds(mode.base.concat(hit));
   } else if (mode.m === 'rs') {
     const n = N(mode.id), el = els.get(mode.id);
     if (!n || !el) return;
@@ -498,7 +582,8 @@ vp.addEventListener('pointermove', e => {
 
 function startPinch() {
   if (mode) {
-    if (mode.m === 'node') { const el = els.get(mode.id); if (el) el.classList.remove('drag'); if (mode.moved) commit(); }
+    if (mode.m === 'node') { $$('.node.drag').forEach(x => x.classList.remove('drag')); if (mode.moved) commit(); }
+    if (mode.m === 'box') $('#box').hidden = true;
     if (mode.m === 'rs' && mode.moved) commit();
     if (mode.m === 'link') { tmp.setAttribute('d', ''); vp.classList.remove('linking'); $$('.node.target').forEach(n => n.classList.remove('target')); }
   }
@@ -555,14 +640,22 @@ function pointerEnd(e, cancel) {
   vp.classList.remove('linking');
   if (!m) return;
   if (m.m === 'node') {
-    const el = els.get(m.id);
-    if (el) el.classList.remove('drag');
+    $$('.node.drag').forEach(x => x.classList.remove('drag'));
     if (m.moved) commit();
     else if (!cancel) {
-      const now = Date.now();
-      if (tap.id === m.id && now - tap.t < 380) { tap = { id: null, t: 0 }; startEdit(m.id); }
-      else tap = { id: m.id, t: now };
+      if (m.toggle) {
+        if (m.wasSel) setSelIds(selIds().filter(i => i !== m.id));
+        tap = { id: null, t: 0 };
+      } else {
+        if (sel && sel.t === 'g') select('n', m.id);
+        const now = Date.now();
+        if (tap.id === m.id && now - tap.t < 380) { tap = { id: null, t: 0 }; startEdit(m.id); }
+        else tap = { id: m.id, t: now };
+      }
     }
+  } else if (m.m === 'box') {
+    $('#box').hidden = true;
+    if (!m.moved && !cancel) select(null);
   } else if (m.m === 'rs') {
     if (m.moved) commit();
   } else if (m.m === 'link') {
@@ -575,7 +668,7 @@ vp.addEventListener('pointerup', e => pointerEnd(e, false));
 vp.addEventListener('pointercancel', e => pointerEnd(e, true));
 vp.addEventListener('dblclick', e => {
   const el = e.target.closest ? e.target.closest('.node') : null;
-  if (el && !editing) { select('n', el.dataset.id); startEdit(el.dataset.id); }
+  if (el && !editing && !multiMode && !e.shiftKey) { select('n', el.dataset.id); startEdit(el.dataset.id); }
 });
 vp.addEventListener('contextmenu', e => {
   if (!(e.target.closest && e.target.closest('.node.editing'))) e.preventDefault();
@@ -605,9 +698,10 @@ document.addEventListener('keydown', e => {
   if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && k === 'y') { e.preventDefault(); redo(); return; }
   if (mod && e.key === '0') { e.preventDefault(); fitView(); return; }
-  if (mod && k === 'd') { e.preventDefault(); if (sel && sel.t === 'n') dupNode(N(sel.id)); return; }
+  if (mod && k === 'd') { e.preventDefault(); dupSel(); return; }
+  if (mod && k === 'a') { e.preventDefault(); setSelIds(map.nodes.map(n => n.id)); return; }
   if (mod) return;
-  if (e.key === 'Tab') { e.preventDefault(); if (sel && sel.t === 'n') addChild(N(sel.id)); else addRoot(); }
+  if (e.key === 'Tab') { e.preventDefault(); if (sel && sel.t === 'n') addChild(N(sel.id)); else if (!sel || sel.t === 'e') addRoot(); }
   else if (e.key === 'Enter' && sel && sel.t === 'n') { e.preventDefault(); e.shiftKey ? addSibling(N(sel.id)) : startEdit(sel.id); }
   else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { e.preventDefault(); delSel(); }
   else if (e.key === 'Escape') select(null);
@@ -628,7 +722,8 @@ document.addEventListener('click', e => {
     case 'add': addRoot(); break;
     case 'child': if (sel && sel.t === 'n') addChild(N(sel.id)); break;
     case 'sibling': if (sel && sel.t === 'n') addSibling(N(sel.id)); break;
-    case 'dup': if (sel && sel.t === 'n') dupNode(N(sel.id)); break;
+    case 'dup': dupSel(); break;
+    case 'multi': multiMode = !multiMode; updUI(); break;
     case 'edit': if (sel && sel.t === 'n') startEdit(sel.id); break;
     case 'color': setColor(+b.dataset.c); break;
     case 'flip': flipEdge(); break;
@@ -650,7 +745,7 @@ function openMap(id) {
   if (!m) return;
   store.cur = id;
   map = m;
-  sel = null;
+  sel = null; grp = new Set();
   for (const el of els.values()) { ro.unobserve(el); el.remove(); }
   els.clear();
   const needFit = !map.view;

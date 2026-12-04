@@ -32,6 +32,7 @@ try{if(localStorage.getItem('mapear.theme')==='dark'){document.documentElement.s
     </svg>
     <div id="nodes"></div>
   </div>
+  <div id="box" hidden></div>
   <div id="empty" hidden>Mapa vazio.<br>Toque em <b>＋ Nó</b> para começar seu mapa.</div>
 </div>
 
@@ -52,12 +53,13 @@ try{if(localStorage.getItem('mapear.theme')==='dark'){document.documentElement.s
 
 <nav id="bar" aria-label="Ferramentas">
   <button data-act="add" title="Novo nó solto"><i>＋</i>Nó</button>
+  <button id="b-multi" data-act="multi" aria-pressed="false" title="Selecionar várias caixas (Shift+clique, ou Shift+arrastar no fundo)"><i>⬚</i><span id="ml">Vários</span></button>
   <button data-act="child" data-for="n" title="Novo filho (Tab)"><i>↳</i>Filho</button>
   <button data-act="sibling" data-for="n" title="Novo irmão (Shift+Enter)"><i>⇣</i>Irmão</button>
   <button data-act="edit" data-for="n" title="Editar texto (Enter)"><i>✎</i>Editar</button>
-  <button data-act="dup" data-for="n" title="Duplicar caixa (Ctrl+D)"><i>⧉</i>Duplicar</button>
-  <span class="sep" data-for="n"></span>
-  <span class="sws" data-for="n">
+  <button data-act="dup" data-for="m" title="Duplicar (Ctrl+D)"><i>⧉</i>Duplicar</button>
+  <span class="sep" data-for="m"></span>
+  <span class="sws" data-for="m">
     <button class="sw" data-act="color" data-c="0" title="Neutro" aria-label="Neutro"></button>
     <button class="sw" data-act="color" data-c="1" title="Conflito" aria-label="Conflito"></button>
     <button class="sw" data-act="color" data-c="2" title="Cena" aria-label="Cena"></button>
@@ -88,6 +90,7 @@ try{if(localStorage.getItem('mapear.theme')==='dark'){document.documentElement.s
       <summary>Como usar</summary>
       <ul>
         <li><b>Mover a tela:</b> arraste o fundo. <b>Zoom:</b> roda do mouse ou pinça com dois dedos.</li>
+        <li><b>Várias caixas:</b> toque em <b>⬚ Vários</b> para ligar o modo de seleção. Toque nas caixas para marcar/desmarcar ou arraste no fundo para laçar um grupo. Arrastar uma caixa marcada move todo o grupo. No computador: Shift+clique, Shift+arrastar no fundo e Ctrl+A.</li>
         <li><b>Editar:</b> toque duas vezes na caixa (ou Enter). Enter salva; Shift+Enter quebra linha.</li>
         <li><b>Ligar caixas:</b> selecione a caixa e arraste a bolinha da direita até outra caixa. Soltando em espaço vazio, nasce uma nova caixa já ligada.</li>
         <li><b>Largura:</b> arraste o canto inferior direito da caixa selecionada.</li>

@@ -16,22 +16,23 @@ O Mapear funciona no celular, no tablet e no computador. Ele pode ser instalado 
 4. [Conhecendo a interface](#4-conhecendo-a-interface)
 5. [Primeiros passos: seu primeiro mapa](#5-primeiros-passos-seu-primeiro-mapa)
 6. [Trabalhando com caixas](#6-trabalhando-com-caixas)
-7. [Trabalhando com ligações](#7-trabalhando-com-ligações)
-8. [Cores](#8-cores)
-9. [Navegação: mover a tela e zoom](#9-navegação-mover-a-tela-e-zoom)
-10. [Desfazer e refazer](#10-desfazer-e-refazer)
-11. [Tema claro e escuro](#11-tema-claro-e-escuro)
-12. [Gerenciando vários mapas](#12-gerenciando-vários-mapas)
-13. [Exportar, importar e backup](#13-exportar-importar-e-backup)
-14. [Atalhos de teclado](#14-atalhos-de-teclado)
-15. [Modelos de uso](#15-modelos-de-uso)
-16. [Boas práticas](#16-boas-práticas)
-17. [Publicação e atualização](#17-publicação-e-atualização)
-18. [Solução de problemas](#18-solução-de-problemas)
-19. [Perguntas frequentes](#19-perguntas-frequentes)
-20. [Privacidade, segurança e limites](#20-privacidade-segurança-e-limites)
-21. [Estrutura dos arquivos](#21-estrutura-dos-arquivos)
-22. [Glossário](#22-glossário)
+7. [Selecionando uma ou várias caixas](#7-selecionando-uma-ou-várias-caixas)
+8. [Trabalhando com ligações](#8-trabalhando-com-ligações)
+9. [Cores](#9-cores)
+10. [Navegação: mover a tela e zoom](#10-navegação-mover-a-tela-e-zoom)
+11. [Desfazer e refazer](#11-desfazer-e-refazer)
+12. [Tema claro e escuro](#12-tema-claro-e-escuro)
+13. [Gerenciando vários mapas](#13-gerenciando-vários-mapas)
+14. [Exportar, importar e backup](#14-exportar-importar-e-backup)
+15. [Atalhos de teclado](#15-atalhos-de-teclado)
+16. [Modelos de uso](#16-modelos-de-uso)
+17. [Boas práticas](#17-boas-práticas)
+18. [Publicação e atualização](#18-publicação-e-atualização)
+19. [Solução de problemas](#19-solução-de-problemas)
+20. [Perguntas frequentes](#20-perguntas-frequentes)
+21. [Privacidade, segurança e limites](#21-privacidade-segurança-e-limites)
+22. [Estrutura dos arquivos](#22-estrutura-dos-arquivos)
+23. [Glossário](#23-glossário)
 
 ---
 
@@ -57,7 +58,8 @@ Um mapa mental é um desenho que organiza informações ao redor de uma ideia ce
 | Tela infinita | Espaço ilimitado para mover e ampliar, de 20% a 300% |
 | Caixas flexíveis | A altura cresce com o texto e a largura é ajustável |
 | Ligações com seta | Linhas curvas que acompanham as caixas automaticamente |
-| Duplicar caixas | Copia texto, cor e largura de uma caixa com um toque |
+| Seleção de uma ou várias caixas | Mova, duplique, pinte ou exclua grupos inteiros de uma só vez |
+| Duplicar caixas | Copia texto, cor e largura, e também as ligações internas de um grupo |
 | Cores | Sete opções para classificar as ideias |
 | Vários mapas | Quantos mapas você quiser, cada um com seu nome |
 | Desfazer e refazer | Até 150 passos por mapa aberto |
@@ -79,7 +81,8 @@ Um mapa mental é um desenho que organiza informações ao redor de uma ideia ce
 | **Caixa pai** | A caixa de onde sai a seta |
 | **Caixa filha** | A caixa para onde a seta aponta |
 | **Caixas irmãs** | Caixas ligadas ao mesmo pai |
-| **Seleção** | A caixa ou a linha em destaque, que receberá a próxima ação |
+| **Seleção** | A caixa, o grupo de caixas ou a linha em destaque, que receberá a próxima ação |
+| **Grupo** | Conjunto de várias caixas selecionadas ao mesmo tempo |
 | **Tela** | A área de desenho, que se estende sem limites |
 
 ---
@@ -117,7 +120,7 @@ O Mapear pode ser usado direto no navegador ou instalado como aplicativo. Instal
 │                                                │
 │               (área de desenho)                │
 │                                                │
-│ [＋Nó] [↳Filho] [⇣Irmão] [✎Editar] [⧉Duplicar]… │  ← Barra de ferramentas
+│ [＋Nó] [⬚Vários] [↳Filho] [⇣Irmão] [✎Editar] [⧉Duplicar]… │  ← Barra de ferramentas
 └────────────────────────────────────────────────┘
 ```
 
@@ -127,25 +130,26 @@ O Mapear pode ser usado direto no navegador ou instalado como aplicativo. Instal
 |---|---|
 | **☰** | Abre o menu: lista de mapas, novo mapa, exportar, importar, instalar e ajuda |
 | **Nome do mapa** | Toque para renomear. Confirme com Enter ou tocando fora |
-| **☀ / 🌙** | Alterna entre tema claro e escuro (veja a seção 11) |
+| **☀ / 🌙** | Alterna entre tema claro e escuro (veja a seção 12) |
 | **−** e **＋** | Diminuem e aumentam o zoom |
 | **Porcentagem** | Mostra o zoom atual (oculta em telas muito estreitas) |
 | **⤢** | Ajusta o mapa inteiro para caber na tela |
 
 ### Barra de ferramentas (parte inferior)
 
-A barra mostra **apenas o que faz sentido para o item selecionado**. Em telas pequenas, deslize-a para os lados para ver todos os botões.
+A barra mostra **apenas o que faz sentido para o que está selecionado**. Quando há várias caixas selecionadas, o botão **⬚ Vários** passa a mostrar quantas são (por exemplo, *3 caixas*). Em telas pequenas, deslize-a para os lados para ver todos os botões.
 
 | Botão | Aparece quando | Função |
 |---|---|---|
 | **＋ Nó** | Sempre | Cria uma caixa nova no centro da tela |
+| **⬚ Vários** | Sempre | Liga e desliga o modo de seleção de várias caixas (veja a seção 7) |
 | **↳ Filho** | Caixa selecionada | Cria uma caixa ligada, à direita da selecionada |
 | **⇣ Irmão** | Caixa selecionada | Cria outra caixa ligada ao mesmo pai |
 | **✎ Editar** | Caixa selecionada | Edita o texto da caixa |
-| **⧉ Duplicar** | Caixa selecionada | Cria uma cópia da caixa |
-| **Bolinhas coloridas** | Caixa selecionada | Mudam a cor da caixa |
+| **⧉ Duplicar** | Uma ou mais caixas selecionadas | Cria uma cópia da caixa ou do grupo |
+| **Bolinhas coloridas** | Uma ou mais caixas selecionadas | Mudam a cor das caixas selecionadas |
 | **⇄ Inverter** | Linha selecionada | Inverte a direção da seta |
-| **🗑 Excluir** | Caixa ou linha selecionada | Remove o item selecionado |
+| **🗑 Excluir** | Caixa, grupo ou linha selecionados | Remove o que está selecionado |
 | **↶ Voltar** | Sempre | Desfaz a última alteração |
 | **↷ Refazer** | Sempre | Refaz a alteração desfeita |
 
@@ -201,7 +205,7 @@ O Mapear procura um espaço livre para não sobrepor caixas existentes.
 
 ### 6.2 Selecionar uma caixa
 
-Toque ou clique na caixa. Uma borda roxa indica a seleção. Toque no fundo para remover a seleção.
+Toque ou clique na caixa. Uma borda roxa indica a seleção. Toque no fundo para remover a seleção. Para selecionar várias caixas de uma vez, veja a [seção 7](#7-selecionando-uma-ou-várias-caixas).
 
 ### 6.3 Editar o texto
 
@@ -230,70 +234,146 @@ Toque ou clique na caixa. Uma borda roxa indica a seleção. Toque no fundo para
 
 Arraste a caixa com o dedo ou com o mouse. As linhas ligadas a ela acompanham o movimento em tempo real.
 
+Para mover **várias caixas ao mesmo tempo**, como um grupo ligado ou uma região do mapa, selecione-as antes (veja a [seção 7](#7-selecionando-uma-ou-várias-caixas)) e arraste qualquer uma delas: todas se movem juntas e mantêm a posição relativa entre si.
+
 ### 6.5 Ajustar a largura
 
 Com a caixa selecionada, arraste o **canto inferior direito** (o marcador roxo em forma de "L"). A largura pode variar de 80 a 520 pixels. A altura se ajusta sozinha ao texto, então um texto longo pode ser acomodado alargando a caixa.
 
-### 6.6 Duplicar uma caixa
+### 6.6 Duplicar uma caixa ou um grupo
 
 Use a duplicação para criar rapidamente caixas parecidas, como itens de uma mesma categoria, sem precisar digitar e formatar de novo.
 
 **Como duplicar:**
-1. Selecione a caixa.
+1. Selecione a caixa (ou várias caixas, veja a seção 7).
 2. Toque em **⧉ Duplicar** (ou pressione `Ctrl+D`, ou `⌘D` no Mac).
 
-**O que acontece:**
+**Ao duplicar uma única caixa:**
 - Surge uma cópia com o **mesmo texto, a mesma cor e a mesma largura**.
 - A cópia aparece levemente abaixo e à direita do original. Se o espaço estiver ocupado, ela procura o próximo lugar livre.
 - A cópia fica **selecionada**, pronta para você editar, mover ou duplicar de novo.
 - A cópia **não herda as ligações** do original. Ela nasce solta e você a liga onde quiser.
-- A duplicação pode ser desfeita com **↶ Voltar**.
 
-**Dica:** duplique uma caixa já colorida e ajustada e depois só troque o texto. É a forma mais rápida de criar listas de itens do mesmo tipo.
+**Ao duplicar um grupo de caixas:**
+- Cada caixa do grupo é copiada com texto, cor e largura.
+- As **ligações que existem entre as caixas do grupo também são copiadas**, então o grupo inteiro é reproduzido com a mesma estrutura.
+- As ligações entre o grupo e caixas de fora **não** são copiadas.
+- O grupo copiado aparece **abaixo do original**, mantendo a posição relativa das caixas, em um espaço livre.
+- O novo grupo fica selecionado, pronto para ser movido para onde você quiser.
+
+Em ambos os casos, a duplicação pode ser desfeita com **↶ Voltar**.
+
+**Dica:** duplique um ramo inteiro (uma caixa com seus filhos) para reaproveitar uma estrutura que se repete, como as etapas de cada fase de um projeto.
 
 ### 6.7 Excluir uma caixa
 
-Selecione a caixa e toque em **🗑 Excluir** (ou pressione `Delete` ou `Backspace`). As linhas ligadas a ela também são removidas. Se excluir sem querer, toque em **↶ Voltar**.
+Selecione a caixa (ou um grupo de caixas) e toque em **🗑 Excluir** (ou pressione `Delete` ou `Backspace`). As linhas ligadas às caixas excluídas também são removidas. Se excluir sem querer, toque em **↶ Voltar**.
 
 ---
 
-## 7. Trabalhando com ligações
+## 7. Selecionando uma ou várias caixas
+
+O Mapear permite trabalhar com **uma caixa** ou com **várias caixas ao mesmo tempo**. Isso facilita mover grupos inteiros, reorganizar regiões do mapa, pintar uma categoria de uma só vez e duplicar ou excluir blocos.
+
+### 7.1 Selecionar uma caixa
+
+Toque ou clique na caixa. Uma borda roxa indica a seleção. Com uma única caixa selecionada, todas as ferramentas ficam disponíveis: **↳ Filho**, **⇣ Irmão**, **✎ Editar**, **⧉ Duplicar**, cores e **🗑 Excluir**, além da bolinha de ligação e do marcador de largura.
+
+### 7.2 Selecionar várias caixas
+
+Há três maneiras, e você pode combiná-las.
+
+**Maneira 1 — Modo "Vários" (ideal para celular e tablet)**
+
+1. Toque no botão **⬚ Vários** na barra inferior. Ele fica destacado em roxo, indicando que o modo está ligado.
+2. **Toque nas caixas** que quer incluir. Cada toque marca uma caixa. Tocar de novo em uma caixa marcada a **desmarca**.
+3. Ou **arraste o dedo sobre o fundo** para desenhar um retângulo tracejado: todas as caixas que o retângulo tocar são marcadas.
+4. Para encerrar, toque em **⬚ Vários** novamente.
+
+> No modo "Vários", arrastar o fundo com um dedo desenha o retângulo de seleção em vez de mover a tela. Para mover ou ampliar a tela nesse modo, use **dois dedos** (movimento de pinça).
+
+**Maneira 2 — Teclado e mouse (computador)**
+
+| Ação | Como fazer |
+|---|---|
+| Marcar ou desmarcar uma caixa | `Shift` + clique na caixa (também funciona com `Ctrl`) |
+| Selecionar uma região | Segure `Shift` e arraste no fundo para desenhar o retângulo |
+| Selecionar todas as caixas | `Ctrl+A` (`⌘A` no Mac) |
+
+**Maneira 3 — Somando à seleção atual**
+
+Tanto o toque no modo "Vários" quanto o `Shift` **acrescentam** caixas ao que já está selecionado. Você pode, por exemplo, laçar uma região e depois marcar ou desmarcar caixas individuais para ajustar o grupo.
+
+Quando há mais de uma caixa selecionada, todas ficam com a borda roxa e o botão **⬚ Vários** mostra a quantidade (por exemplo, *4 caixas*).
+
+### 7.3 O que dá para fazer com várias caixas selecionadas
+
+| Ação | Resultado |
+|---|---|
+| **Arrastar** qualquer caixa do grupo | Todas se movem juntas, mantendo a posição relativa. As ligações acompanham |
+| **⧉ Duplicar** ou `Ctrl+D` | O grupo é copiado, **incluindo as ligações entre as caixas do grupo** |
+| **Bolinhas coloridas** | Todas as caixas do grupo recebem a cor escolhida |
+| **🗑 Excluir** ou `Delete` | Todas as caixas do grupo e suas ligações são removidas |
+| **↶ Voltar** | Desfaz a ação aplicada ao grupo inteiro de uma só vez |
+
+Algumas ferramentas valem para **uma caixa por vez** e ficam ocultas quando há várias selecionadas: **↳ Filho**, **⇣ Irmão**, **✎ Editar**, a bolinha de ligação e o ajuste de largura. Para usá-las, selecione apenas uma caixa.
+
+### 7.4 Voltar a uma única caixa ou limpar a seleção
+
+| Ação | Resultado |
+|---|---|
+| Tocar (sem arrastar) em uma caixa do grupo, fora do modo "Vários" | Mantém só essa caixa selecionada |
+| Tocar em uma caixa marcada, no modo "Vários" | Desmarca essa caixa |
+| Tocar no fundo vazio | Limpa a seleção |
+| Tecla `Esc` | Limpa a seleção |
+
+### 7.5 Exemplos de uso
+
+- **Mover um ramo inteiro:** use o modo "Vários", laço sobre a caixa e seus filhos e arraste. A estrutura inteira se desloca sem perder as ligações.
+- **Abrir espaço no mapa:** selecione todas as caixas de um lado e afaste-as para criar lugar para novas ideias.
+- **Pintar uma categoria:** marque as caixas do mesmo assunto e toque em uma cor.
+- **Reaproveitar uma estrutura:** selecione um bloco, duplique e depois edite os textos da cópia.
+- **Limpar uma área:** laço sobre as caixas que não servem mais e toque em **🗑 Excluir**.
+
+---
+
+## 8. Trabalhando com ligações
 
 As ligações mostram como as ideias se relacionam. Cada ligação é uma linha curva com uma seta que vai da caixa de **origem** para a de **destino**.
 
-### 7.1 Ligar duas caixas existentes
+### 8.1 Ligar duas caixas existentes
 
 1. Toque na caixa de origem para selecioná-la. Uma **bolinha roxa com "+"** aparece na lateral direita. No computador, ela também aparece ao passar o mouse sobre a caixa.
 2. **Arraste a bolinha** até a caixa de destino. Durante o arrasto, uma linha tracejada acompanha seu dedo e a caixa de destino é destacada.
 3. Solte sobre a caixa de destino. A ligação é criada.
 
-### 7.2 Criar uma caixa nova já ligada
+### 8.2 Criar uma caixa nova já ligada
 
 Arraste a bolinha e **solte em um espaço vazio**. Uma caixa nova nasce naquele ponto, já ligada à origem e pronta para receber o texto.
 
-### 7.3 Regras das ligações
+### 8.3 Regras das ligações
 
 - Uma caixa não pode ser ligada a ela mesma.
 - Duas caixas só podem ter **uma** ligação entre elas, em qualquer direção. Se você tentar repetir, o Mapear avisa.
 - As linhas escolhem sozinhas o melhor lado de cada caixa (lateral, em cima ou embaixo), conforme a posição relativa das duas.
 
-### 7.4 Selecionar uma linha
+### 8.4 Selecionar uma linha
 
 Toque sobre a linha. A área de toque é generosa, então não é preciso acertar o traço exato. A linha selecionada fica roxa e os botões **⇄ Inverter** e **🗑 Excluir** aparecem.
 
-### 7.5 Inverter a direção da seta
+### 8.5 Inverter a direção da seta
 
 Selecione a linha e toque em **⇄ Inverter**. A origem e o destino trocam de lugar.
 
-### 7.6 Excluir uma ligação
+### 8.6 Excluir uma ligação
 
 Selecione a linha e toque em **🗑 Excluir**. Apenas a linha é removida. As caixas continuam no mapa.
 
 ---
 
-## 8. Cores
+## 9. Cores
 
-Selecione uma caixa e toque em uma das bolinhas coloridas da barra de ferramentas. A bolinha com borda escura indica a cor atual da caixa.
+Selecione uma caixa (ou várias) e toque em uma das bolinhas coloridas da barra de ferramentas. A bolinha com borda escura indica a cor atual. Quando as caixas selecionadas têm cores diferentes, nenhuma bolinha fica marcada, e a cor escolhida é aplicada a todas.
 
 | Cor | Nome | Sugestão de uso |
 |---|---|---|
@@ -311,7 +391,7 @@ Selecione uma caixa e toque em uma das bolinhas coloridas da barra de ferramenta
 
 ---
 
-## 9. Navegação: mover a tela e zoom
+## 10. Navegação: mover a tela e zoom
 
 | Ação | Celular e tablet | Computador |
 |---|---|---|
@@ -328,7 +408,7 @@ Selecione uma caixa e toque em uma das bolinhas coloridas da barra de ferramenta
 
 ---
 
-## 10. Desfazer e refazer
+## 11. Desfazer e refazer
 
 | Ação | Botão | Teclado |
 |---|---|---|
@@ -336,14 +416,14 @@ Selecione uma caixa e toque em uma das bolinhas coloridas da barra de ferramenta
 | Refazer | **↷ Refazer** | `Ctrl+Shift+Z` ou `Ctrl+Y` |
 
 - Cada mapa guarda até **150 passos** enquanto está aberto.
-- São registrados como passos: criar, duplicar, excluir, mover, redimensionar, editar texto, mudar cor, ligar e inverter.
-- Mover a tela e dar zoom **não** entram no histórico.
+- São registrados como passos: criar, duplicar, excluir, mover (inclusive grupos), redimensionar, editar texto, mudar cor, ligar e inverter.
+- Mover a tela, dar zoom e selecionar caixas **não** entram no histórico.
 - Os botões ficam esmaecidos quando não há nada para desfazer ou refazer.
 - O histórico é reiniciado ao trocar de mapa ou fechar o aplicativo, mas o **conteúdo continua salvo**.
 
 ---
 
-## 11. Tema claro e escuro
+## 12. Tema claro e escuro
 
 O botão de tema fica na barra superior, ao lado dos controles de zoom. Ele não tem texto, apenas um ícone:
 
@@ -362,7 +442,7 @@ O botão de tema fica na barra superior, ao lado dos controles de zoom. Ele não
 
 ---
 
-## 12. Gerenciando vários mapas
+## 13. Gerenciando vários mapas
 
 Abra o menu **☰** para ver a lista dos seus mapas.
 
@@ -384,11 +464,11 @@ Abra o menu **☰** para ver a lista dos seus mapas.
 
 ---
 
-## 13. Exportar, importar e backup
+## 14. Exportar, importar e backup
 
 Todos os recursos de arquivo ficam no menu **☰**.
 
-### 13.1 Exportar mapa (.json)
+### 14.1 Exportar mapa (.json)
 
 Salva o mapa **completo** (caixas, textos, cores, posições, ligações e posição da tela) em um arquivo chamado `nome-do-mapa.mapear.json`.
 
@@ -397,7 +477,7 @@ Salva o mapa **completo** (caixas, textos, cores, posições, ligações e posi�
 - **Transferir** o mapa para outro aparelho.
 - **Compartilhar** com outra pessoa que também use o Mapear.
 
-### 13.2 Exportar esboço (.md)
+### 14.2 Exportar esboço (.md)
 
 Gera um **texto em tópicos** a partir do mapa, pronto para ser colado em um editor de texto, documento, e-mail ou anotações.
 
@@ -422,11 +502,11 @@ Gera um **texto em tópicos** a partir do mapa, pronto para ser colado em um edi
   - [Conflito] Orçamento
 ```
 
-### 13.3 Importar mapa (.json)
+### 14.3 Importar mapa (.json)
 
 Escolha um arquivo exportado pelo Mapear. O mapa importado é **adicionado** à sua lista e **não substitui** os existentes. O Mapear valida o arquivo e avisa se ele for inválido.
 
-### 13.4 Levar mapas para outro aparelho
+### 14.4 Levar mapas para outro aparelho
 
 Os dados **não sincronizam sozinhos** entre aparelhos. Para transferir:
 
@@ -434,7 +514,7 @@ Os dados **não sincronizam sozinhos** entre aparelhos. Para transferir:
 2. Envie o arquivo para o outro aparelho (e-mail, mensagem, nuvem ou cabo).
 3. No aparelho de destino, abra **☰ → Importar mapa (.json)** e escolha o arquivo.
 
-### 13.5 Rotina de backup recomendada
+### 14.5 Rotina de backup recomendada
 
 Como os dados ficam no navegador do aparelho, faça backup com regularidade:
 
@@ -444,7 +524,7 @@ Como os dados ficam no navegador do aparelho, faça backup com regularidade:
 
 ---
 
-## 14. Atalhos de teclado
+## 15. Atalhos de teclado
 
 ### Com uma caixa selecionada
 
@@ -456,6 +536,14 @@ Como os dados ficam no navegador do aparelho, faça backup com regularidade:
 | `Ctrl+D` (`⌘D`) | Duplicar a caixa |
 | `Delete` ou `Backspace` | Excluir |
 | `Esc` | Remover a seleção |
+
+### Com várias caixas selecionadas
+
+| Tecla | Ação |
+|---|---|
+| `Ctrl+D` (`⌘D`) | Duplicar o grupo, com as ligações internas |
+| `Delete` ou `Backspace` | Excluir o grupo |
+| `Esc` | Limpar a seleção |
 
 ### Com uma linha selecionada
 
@@ -471,6 +559,9 @@ Como os dados ficam no navegador do aparelho, faça backup com regularidade:
 | `Ctrl+Z` (`⌘Z`) | Desfazer |
 | `Ctrl+Shift+Z` ou `Ctrl+Y` | Refazer |
 | `Ctrl+0` | Ajustar o mapa à tela |
+| `Ctrl+A` (`⌘A`) | Selecionar todas as caixas |
+| `Shift` + clique em uma caixa | Marcar ou desmarcar a caixa na seleção |
+| `Shift` + arrastar no fundo | Desenhar um retângulo de seleção |
 
 ### Durante a edição do texto
 
@@ -485,18 +576,18 @@ Como os dados ficam no navegador do aparelho, faça backup com regularidade:
 
 ---
 
-## 15. Modelos de uso
+## 16. Modelos de uso
 
 Estas estruturas servem de inspiração. Monte-as do seu jeito.
 
-### 15.1 Planejamento de projeto
+### 16.1 Planejamento de projeto
 
 - **Centro:** nome do projeto.
 - **Primeiro nível:** Objetivos, Prazos, Equipe, Recursos, Riscos.
 - **Segundo nível:** tarefas dentro de cada área.
 - **Cores:** vermelho para riscos, verde para pessoas responsáveis, laranja para etapas.
 
-### 15.2 Estudo e resumo
+### 16.2 Estudo e resumo
 
 - **Centro:** matéria ou capítulo.
 - **Primeiro nível:** grandes tópicos.
@@ -504,7 +595,7 @@ Estas estruturas servem de inspiração. Monte-as do seu jeito.
 - **Cores:** amarelo para dúvidas, roxo para conceitos-chave.
 - **Resultado:** exporte o esboço `.md` como resumo para revisão.
 
-### 15.3 Brainstorming
+### 16.3 Brainstorming
 
 1. Escreva o tema no centro.
 2. Crie muitas caixas rapidamente com **＋ Nó** ou **↳ Filho**, sem julgar as ideias.
@@ -512,20 +603,20 @@ Estas estruturas servem de inspiração. Monte-as do seu jeito.
 4. Ligue as ideias relacionadas.
 5. Marque as melhores com uma cor de destaque.
 
-### 15.4 Estrutura de texto, roteiro ou história
+### 16.4 Estrutura de texto, roteiro ou história
 
 - **Centro:** título ou premissa.
 - **Primeiro nível:** capítulos, atos ou seções.
 - **Segundo nível:** cenas, tópicos e argumentos, **de cima para baixo na ordem em que aparecem**.
 - **Resultado:** o esboço `.md` já sai na ordem para virar a base do texto.
 
-### 15.5 Fluxo ou processo
+### 16.5 Fluxo ou processo
 
 - Use **＋ Nó** para cada etapa e ligue-as com setas na sequência.
 - Use **⇄ Inverter** se criar uma seta no sentido contrário ao desejado.
 - Use cores para diferenciar decisões, ações e resultados.
 
-### 15.6 Planejamento de reunião ou evento
+### 16.6 Planejamento de reunião ou evento
 
 - **Centro:** nome do evento.
 - **Ramos:** Pauta, Participantes, Local, Materiais, Pendências.
@@ -533,7 +624,7 @@ Estas estruturas servem de inspiração. Monte-as do seu jeito.
 
 ---
 
-## 16. Boas práticas
+## 17. Boas práticas
 
 - **Frases curtas.** O mapa serve para enxergar a estrutura. Textos longos cabem melhor em um documento.
 - **Uma ideia por caixa.** Isso facilita reorganizar e ligar.
@@ -541,20 +632,22 @@ Estas estruturas servem de inspiração. Monte-as do seu jeito.
 - **Use cores com critério.** Poucas cores, com significados claros, comunicam melhor do que muitas cores aleatórias.
 - **Alinhe verticalmente a sequência.** Se você pretende exportar o esboço, organize a ordem desejada de cima para baixo.
 - **Duplique em vez de redigitar.** Para itens do mesmo tipo, **⧉ Duplicar** economiza tempo.
+- **Mova em grupo.** Para reorganizar, selecione um ramo inteiro e arraste. É mais rápido e preserva as ligações.
+- **Pinte em lote.** Selecione todas as caixas de uma categoria e aplique a cor uma única vez.
 - **Use vários mapas.** Mapas pequenos e focados são mais fáceis de entender do que um mapa gigante.
 - **Faça backup com frequência.** Exporte o `.json` regularmente.
 - **Use ⤢ para ter a visão geral.** Isso ajuda a perceber lacunas, excessos e caixas esquecidas.
 
 ---
 
-## 17. Publicação e atualização
+## 18. Publicação e atualização
 
 Esta seção é para quem hospeda o próprio Mapear.
 
-### 17.1 Publicar no GitHub Pages
+### 18.1 Publicar no GitHub Pages
 
 1. Crie um repositório no GitHub (por exemplo, `mapear`).
-2. Envie para a **raiz** do repositório todos os arquivos listados na [seção 21](#21-estrutura-dos-arquivos).
+2. Envie para a **raiz** do repositório todos os arquivos listados na [seção 22](#22-estrutura-dos-arquivos).
 3. Acesse **Settings → Pages**.
 4. Em **Build and deployment**, escolha **Deploy from a branch**.
 5. Selecione a branch `main` e a pasta `/ (root)` e salve.
@@ -563,13 +656,13 @@ Esta seção é para quem hospeda o próprio Mapear.
 
 > O Mapear usa caminhos relativos, portanto funciona dentro de subpastas como `/mapear/`. O GitHub Pages usa HTTPS, requisito para instalar um aplicativo web.
 
-### 17.2 Publicar usando o GitHub Desktop
+### 18.2 Publicar usando o GitHub Desktop
 
 1. Copie todos os arquivos para a pasta local do repositório, na raiz.
 2. No GitHub Desktop, escreva uma mensagem de commit e clique em **Commit to main**.
 3. Clique em **Push origin**.
 
-### 17.3 Atualizar depois de publicado
+### 18.3 Atualizar depois de publicado
 
 Sempre que você alterar qualquer arquivo do aplicativo:
 
@@ -582,17 +675,21 @@ Seus mapas **não são apagados** durante as atualizações.
 
 ---
 
-## 18. Solução de problemas
+## 19. Solução de problemas
 
 | Problema | Solução |
 |---|---|
 | O botão "Instalar o app" não aparece | Use o menu do navegador (**Instalar app** ou **Adicionar à tela inicial**). No iPhone, a instalação só é possível pelo Safari, em **Compartilhar**. Confirme que o endereço começa com `https://` |
 | A tela abre em branco | Verifique se todos os arquivos estão na raiz do repositório e se os nomes estão exatamente corretos, em minúsculas |
-| Alterei um arquivo e nada mudou | Altere o número do cache no `sw.js` (seção 17.3) e abra o aplicativo duas vezes |
+| Alterei um arquivo e nada mudou | Altere o número do cache no `sw.js` (seção 18.3) e abra o aplicativo duas vezes |
 | O teclado não abre ao dar dois toques (iPhone) | Selecione a caixa e toque em **✎ Editar** |
 | Não consigo ligar duas caixas | Selecione a caixa de origem e arraste a **bolinha roxa** da lateral direita. Se já houver ligação entre as duas, o Mapear avisa |
 | Não consigo selecionar uma linha | Toque exatamente sobre o traço ou muito perto dele. Se necessário, aproxime com zoom |
-| Os botões de ferramentas sumiram | Eles dependem da seleção. Selecione uma caixa ou uma linha |
+| Os botões de ferramentas sumiram | Eles dependem da seleção. Selecione uma caixa, um grupo ou uma linha |
+| **Filho**, **Irmão** e **Editar** sumiram | Essas ferramentas valem para uma caixa por vez. Toque em uma só caixa para selecioná-la |
+| Arrastar o fundo não move a tela | O modo **⬚ Vários** está ligado e o arrasto desenha o retângulo de seleção. Mova a tela com dois dedos ou desligue o modo |
+| Não consigo desmarcar uma caixa do grupo | Ligue o modo **⬚ Vários** (ou segure `Shift`) e toque nela. Para limpar tudo, toque no fundo ou use `Esc` |
+| A seleção por retângulo pegou caixas demais | Basta tocar nas caixas indesejadas no modo **⬚ Vários** para desmarcá-las |
 | Não vejo todos os botões da barra inferior | Deslize a barra para os lados |
 | A caixa duplicada não apareceu onde eu esperava | A cópia procura um espaço livre perto do original. Use **⤢** para ver o mapa inteiro |
 | Meus mapas sumiram | Os dados ficam no navegador do aparelho. Limpar os dados do site, usar aba anônima ou trocar de navegador ou aparelho faz os mapas "sumirem". Importe seu backup `.json` |
@@ -602,7 +699,7 @@ Seus mapas **não são apagados** durante as atualizações.
 
 ---
 
-## 19. Perguntas frequentes
+## 20. Perguntas frequentes
 
 **Preciso de conta ou de internet?**
 Não. O Mapear não tem conta nem cadastro. Depois do primeiro acesso, funciona totalmente offline.
@@ -617,10 +714,13 @@ Sim, por meio de **exportar** e **importar**. Não há sincronização automáti
 Não há limite fixo. Mapas muito grandes (milhares de caixas) podem ficar mais lentos. Prefira dividir em vários mapas.
 
 **Posso selecionar várias caixas ao mesmo tempo?**
-Não. A seleção é de uma caixa ou de uma linha por vez.
+Sim. Use o botão **⬚ Vários** (toque nas caixas ou arraste um retângulo no fundo) ou, no computador, `Shift`+clique, `Shift`+arrastar e `Ctrl+A`. Veja a seção 7.
 
 **A caixa duplicada copia as ligações?**
-Não. A cópia leva texto, cor e largura, mas nasce sem ligações.
+Ao duplicar uma única caixa, não: a cópia leva texto, cor e largura, e nasce sem ligações. Ao duplicar um grupo, as ligações entre as caixas do grupo são copiadas, e as ligações com caixas de fora não.
+
+**Como movo um conjunto de caixas ligadas sem desmontar o mapa?**
+Selecione todas elas (modo **⬚ Vários** ou retângulo de seleção) e arraste qualquer uma. Todas se movem juntas e as ligações acompanham.
 
 **Posso mudar a altura da caixa?**
 A altura é automática e acompanha o texto. Para uma caixa mais baixa, aumente a largura.
@@ -636,7 +736,7 @@ Ele sempre abre no claro na primeira vez. Depois de você escolher o escuro, ess
 
 ---
 
-## 20. Privacidade, segurança e limites
+## 21. Privacidade, segurança e limites
 
 ### Privacidade
 
@@ -660,12 +760,12 @@ Ele sempre abre no claro na primeira vez. Depois de você escolher o escuro, ess
 | Largura da caixa | 80 a 520 pixels |
 | Zoom | 20% a 300% |
 | Histórico de desfazer | 150 passos por mapa aberto |
-| Seleção | Um item por vez |
+| Seleção | Uma caixa, um grupo de caixas ou uma linha por vez |
 | Sincronização entre aparelhos | Manual, por exportar e importar |
 
 ---
 
-## 21. Estrutura dos arquivos
+## 22. Estrutura dos arquivos
 
 Todos os arquivos ficam na **raiz** do repositório.
 
@@ -684,7 +784,7 @@ Todos os arquivos ficam na **raiz** do repositório.
 
 ---
 
-## 22. Glossário
+## 23. Glossário
 
 | Termo | Definição |
 |---|---|
@@ -696,11 +796,13 @@ Todos os arquivos ficam na **raiz** do repositório.
 | **Exportar** | Salvar o mapa ou o esboço em um arquivo |
 | **Filho / Pai / Irmão** | Relações entre caixas ligadas por setas |
 | **Importar** | Trazer um mapa de um arquivo `.json` para o aplicativo |
+| **Grupo** | Conjunto de caixas selecionadas ao mesmo tempo |
+| **Laço / retângulo de seleção** | Retângulo tracejado desenhado no fundo para marcar várias caixas de uma vez |
 | **Ligação** | Linha com seta entre duas caixas |
 | **Mapa mental** | Diagrama que organiza ideias ao redor de um tema central |
 | **Offline** | Funcionamento sem conexão com a internet |
 | **PWA** | Aplicativo web que pode ser instalado e funcionar offline |
-| **Seleção** | Item em destaque que recebe a próxima ação |
+| **Seleção** | Caixa, grupo de caixas ou linha em destaque que recebe a próxima ação |
 | **Tela infinita** | Área de desenho sem limites, navegável por arraste e zoom |
 | **Tema** | Aparência clara ou escura do aplicativo |
 | **Zoom** | Ampliação ou redução da visualização do mapa |
